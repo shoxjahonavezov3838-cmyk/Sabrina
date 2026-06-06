@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabrina — 14 yoshli Dizayner ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #020617; color: #fff; overflow-x: hidden; }
+
+        /* === GRADIENT TEXTS === */
+        .gradient-text {
+            background: linear-gradient(to bottom right, #fff, #e2e8f0, #94a3b8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .gradient-text-magic {
+            background: linear-gradient(135deg, #f472b6, #a855f7, #6366f1, #06b6d4, #f472b6);
+            background-size: 300% 300%;
+            animation: gradient-shift 5s ease infinite;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .gradient-text-warm {
+            background: linear-gradient(135deg, #fbbf24, #f472b6, #a855f7);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        /* === GLASS === */
+        .glass {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .glass-strong {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+        .glass-nav {
+            background: rgba(2,6,23,0.7);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-25px); }
+        }
+        @keyframes float-2 {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(3deg); }
+            66% { transform: translateY(10px) rotate(-2deg); }
+        }
+        @keyframes float-3 {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(10px, -20px); }
+            50% { transform: translate(-5px, -10px); }
+            75% { transform: translate(-15px, -25px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(168,85,247,0.2), 0 0 60px rgba(168,85,247,0.1); }
+            50% { box-shadow: 0 0 40px rgba(168,85,247,0.4), 0 0 80px rgba(168,85,247,0.2); }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+            75% { border-radius: 60% 40% 60% 30% / 60% 40% 30% 70%; }
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scale-in {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(100px) rotateX(10deg); }
+            to { opacity: 1; transform: translateY(0) rotateX(0); }
+        }
+        @keyframes bounce-in {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.08); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-15deg); }
+        }
+        @keyframes draw-line {
+            from { stroke-dashoffset: 1000; }
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes text-reveal {
+            from { clip-path: inset(0 100% 0 0); }
+            to { clip-path: inset(0 0% 0 0); }
+        }
+        @keyframes ripple {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #a855f7; }
+        }
+
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-2 { animation: float-2 8s ease-in-out infinite; }
+        .animate-float-3 { animation: float-3 10s ease-in-out infinite; }
+        .animate-morph { animation: morph 8s ease-in-out infinite; }
+        .animate-rotate-slow { animation: rotate-slow 25s linear infinite; }
+        .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .animate-gradient { background-size: 200% 200%; animation: gradient-shift 4s ease infinite; }
+        .animate-wiggle { animation: wiggle 2s ease-in-out infinite; }
+
+        /* === SCROLL REVEAL === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-scale.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* === CARD HOVER === */
+        .card-hover {
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(168,85,247,0.15), 0 0 40px rgba(244,114,182,0.1);
+            border-color: rgba(168,85,247,0.3);
+        }
+
+        /* === BUTTONS === */
+        .btn-magic {
+            background: linear-gradient(135deg, #a855f7, #ec4899, #6366f1);
+            background-size: 200% 200%;
+            animation: gradient-shift 4s ease infinite;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-magic::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        .btn-magic:hover::before { left: 100%; }
+        .btn-magic:hover {
+            box-shadow: 0 15px 40px rgba(168,85,247,0.4), 0 0 60px rgba(236,72,153,0.2);
+            transform: translateY(-3px);
+        }
+
+        /* === NAV LINK === */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s;
+            padding: 4px 0;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 50%; width: 0; height: 2px;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 2px;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:hover, .nav-link.active { color: #f0abfc; }
+
+        /* === PHOTO FRAME === */
+        .photo-frame { position: relative; }
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            background: linear-gradient(135deg, #a855f7, #ec4899, #6366f1, #06b6d4, #a855f7);
+            background-size: 300% 300%;
+            animation: gradient-shift 5s ease infinite;
+            border-radius: 1.5rem;
+            z-index: -1;
+            opacity: 0.8;
+        }
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            background: linear-gradient(135deg, #a855f7, #ec4899, #6366f1, #06b6d4, #a855f7);
+            background-size: 300% 300%;
+            animation: gradient-shift 5s ease infinite;
+            border-radius: 2rem;
+            z-index: -2;
+            opacity: 0.15;
+            filter: blur(15px);
+        }
+
+        /* === PARTICLE CANVAS === */
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+        /* === CUSTOM SCROLLBAR === */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#a855f7, #ec4899, #06b6d4); border-radius: 10px; }
+
+        /* === INTEREST TAG === */
+        .interest-tag { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .interest-tag:hover {
+            background: rgba(168,85,247,0.25);
+            border-color: rgba(168,85,247,0.5);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(168,85,247,0.2);
+        }
+
+        /* === TIMELINE === */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px; top: 6px;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            box-shadow: 0 0 16px rgba(168,85,247,0.6);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -30px; top: 9px;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: white;
+            z-index: 1;
+        }
+
+        /* === TOAST === */
+        .toast {
+            position: fixed; bottom: 30px; right: 30px;
+            padding: 18px 30px; border-radius: 16px;
+            background: rgba(168,85,247,0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(168,85,247,0.3);
+            color: #f0abfc; font-size: 14px; font-weight: 500;
+            transform: translateY(120px); opacity: 0;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 9999;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        /* === GALLERY HOVER === */
+        .gallery-item { position: relative; overflow: hidden; border-radius: 1rem; }
+        .gallery-item img { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .gallery-item:hover img { transform: scale(1.15); }
+        .gallery-item .overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(2,6,23,0.9) 0%, rgba(2,6,23,0.3) 40%, transparent 100%);
+            opacity: 0; transition: all 0.5s;
+            display: flex; align-items: flex-end; padding: 1.5rem;
+        }
+        .gallery-item:hover .overlay { opacity: 1; }
+
+        /* === MUSIC BARS === */
+        .music-bar {
+            width: 3px; border-radius: 3px;
+            background: linear-gradient(to top, #a855f7, #ec4899);
+        }
+
+        /* === MORPH BLOB === */
+        .morph-blob {
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        /* === SKILL BAR === */
+        .skill-fill {
+            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 0;
+        }
+        .skill-fill.active {
+            /* width set inline */
+        }
+
+        /* === TYPING === */
+        .typing-text {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #a855f7;
+            animation: typewriter 3s steps(30) 1s forwards, blink-caret 0.75s step-end infinite;
+            width: 0;
+        }
+
+        /* === 3D TILT === */
+        .tilt-card {
+            transition: transform 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        /* === HERO BADGE SHINE === */
+        .badge-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .badge-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.05), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s ease-in-out infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* === STAGGER CHILDREN === */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .stagger-children.active > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(2) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(3) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(4) { transition-delay: 0.35s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(5) { transition-delay: 0.45s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(6) { transition-delay: 0.55s; opacity: 1; transform: translateY(0); }
+
+        /* === RIPPLE BUTTON === */
+        .ripple-btn { position: relative; overflow: hidden; }
+        .ripple-btn .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        /* === FLOATING SHAPES === */
+        .shape {
+            position: absolute;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        /* === CURSOR TRAIL === */
+        .cursor-dot {
+            position: fixed;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #a855f7;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.1s;
+            mix-blend-mode: screen;
+        }
+        .cursor-ring {
+            position: fixed;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(168,85,247,0.4);
+            pointer-events: none;
+            z-index: 9997;
+            transition: all 0.15s ease-out;
+            mix-blend-mode: screen;
+        }
+
+        @media (max-width: 768px) {
+            .cursor-dot, .cursor-ring { display: none; }
+        }
+    </style>
+</head>
+<body class="font-inter">
+
+<!-- Particle Canvas -->
+<canvas id="particles"></canvas>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="glass-nav fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-500" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 via-pink-500 to-indigo-500 flex items-center justify-center text-white font-bold text-sm animate-gradient transition-transform group-hover:scale-110 group-hover:rotate-6">
+                S
+            </div>
+            <span class="text-lg font-bold gradient-text-magic">Sabrina</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="#home" class="nav-link text-sm text-slate-400">Bosh sahifa</a>
+            <a href="#about" class="nav-link text-sm text-slate-400">Men haqimda</a>
+            <a href="#skills" class="nav-link text-sm text-slate-400">Ko'nikmalar</a>
+            <a href="#gallery" class="nav-link text-sm text-slate-400">Galereya</a>
+            <a href="#contact" class="nav-link text-sm text-slate-400">Aloqa</a>
+        </div>
+        <button id="mobileMenuBtn" class="md:hidden text-slate-400 text-xl transition-transform hover:rotate-90">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden glass-nav absolute top-16 left-0 right-0 py-6 px-6 border-t border-white/5">
+        <a href="#home" class="block py-3 text-slate-400 hover:text-pink-400 transition-colors">Bosh sahifa</a>
+        <a href="#about" class="block py-3 text-slate-400 hover:text-pink-400 transition-colors">Men haqimda</a>
+        <a href="#skills" class="block py-3 text-slate-400 hover:text-pink-400 transition-colors">Ko'nikmalar</a>
+        <a href="#gallery" class="block py-3 text-slate-400 hover:text-pink-400 transition-colors">Galereya</a>
+        <a href="#contact" class="block py-3 text-slate-400 hover:text-pink-400 transition-colors">Aloqa</a>
+    </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Morphing blobs -->
+    <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-500/10 morph-blob blur-3xl"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-pink-500/10 morph-blob blur-3xl" style="animation-delay:-3s"></div>
+    <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-indigo-500/8 morph-blob blur-3xl" style="animation-delay:-5s"></div>
+
+    <!-- Floating shapes -->
+    <div class="shape text-purple-400 text-6xl top-20 left-[10%] animate-float"><i class="fas fa-star"></i></div>
+    <div class="shape text-pink-400 text-4xl top-32 right-[15%] animate-float-2" style="animation-delay:-2s"><i class="fas fa-heart"></i></div>
+    <div class="shape text-cyan-400 text-3xl bottom-32 left-[15%] animate-float-3" style="animation-delay:-4s"><i class="fas fa-diamond"></i></div>
+    <div class="shape text-purple-300 text-5xl bottom-20 right-[10%] animate-float" style="animation-delay:-1s"><i class="fas fa-moon"></i></div>
+    <div class="shape text-pink-300 text-2xl top-1/2 left-[5%] animate-float-2" style="animation-delay:-3s"><i class="fas fa-sparkles"></i></div>
+    <div class="shape text-indigo-300 text-3xl top-[20%] right-[8%] animate-float-3" style="animation-delay:-5s"><i class="fas fa-wand-magic-sparkles"></i></div>
+
+    <!-- Decorative circles -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-purple-500/10 rounded-full animate-rotate-slow"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-pink-500/5 rounded-full animate-rotate-slow" style="animation-direction:reverse;animation-duration:35s"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-indigo-500/5 rounded-full animate-rotate-slow" style="animation-duration:45s"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+        <!-- Avatar with animated ring -->
+        <div class="mb-10" style="animation: bounce-in 1s cubic-bezier(0.16,1,0.3,1) forwards">
+            <div class="relative w-40 h-40 mx-auto">
+                <!-- Rotating ring -->
+                <div class="absolute inset-[-8px] rounded-full border-2 border-dashed border-purple-500/30 animate-rotate-slow"></div>
+                <div class="absolute inset-[-16px] rounded-full border border-pink-500/15 animate-rotate-slow" style="animation-direction:reverse;animation-duration:15s"></div>
+                <!-- Pulse rings -->
+                <div class="absolute inset-0 rounded-full border-2 border-purple-400/40" style="animation: ripple 2s ease-out infinite;"></div>
+                <div class="absolute inset-0 rounded-full border-2 border-pink-400/30" style="animation: ripple 2s ease-out infinite 0.5s;"></div>
+                <!-- Photo -->
+                <div class="photo-frame rounded-full overflow-hidden">
+                    <img src="https://picsum.photos/seed/sabrina-hero-2025/400/400.jpg" alt="Sabrina"
+                         class="w-full h-full object-cover rounded-full">
+                </div>
+            </div>
+        </div>
+
+        <!-- Badge -->
+        <div style="animation: fade-in-up 0.8s ease-out 0.3s both">
+            <span class="badge-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-strong text-sm text-purple-200 mb-8">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                14 yoshli Dizayner ✦ Xorazm, Yangiariq
+            </span>
+        </div>
+
+        <!-- Name -->
+        <h1 class="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter mb-4" style="animation: fade-in-up 0.8s ease-out 0.5s both">
+            <span class="gradient-text-magic">Sabrina</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-xl md:text-2xl text-slate-300 max-w-2xl mx-auto mb-4 leading-relaxed" style="animation: fade-in-up 0.8s ease-out 0.7s both">
+            Kelajak dizayneri <span class="animate-wiggle inline-block">🎨</span>
+        </p>
+        <p class="text-base text-slate-500 max-w-xl mx-auto mb-12" style="animation: fade-in-up 0.8s ease-out 0.8s both">
+            Xorazm viloyati, Yangiariq tumanidan. Dizayn dunyosida o'z izimni qoldirishga intilayapman.
+        </p>
+
+        <!-- CTA -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center" style="animation: fade-in-up 0.8s ease-out 0.9s both">
+            <a href="#about" class="btn-magic ripple-btn px-8 py-4 rounded-2xl text-white font-semibold text-sm inline-flex items-center justify-center gap-2">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                Tanishamiz!
+            </a>
+            <a href="#contact" class="glass-strong px-8 py-4 rounded-2xl text-slate-300 font-medium text-sm hover:text-white hover:border-purple-500/30 transition-all inline-flex items-center justify-center gap-2 hover:scale-105">
+                <i class="fas fa-envelope"></i>
+                Bog'lanish
+            </a>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="mt-20" style="animation: fade-in-up 0.8s ease-out 1.2s both">
+            <div class="flex flex-col items-center gap-3 text-slate-500">
+                <span class="text-[10px] tracking-[0.3em] uppercase">Pastga aylantiring</span>
+                <div class="w-6 h-10 rounded-full border-2 border-slate-600 flex items-start justify-center p-1.5">
+                    <div class="w-1.5 h-3 rounded-full bg-gradient-to-b from-purple-400 to-pink-400 animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="relative py-32 px-6">
+    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-purple-500/5 morph-blob blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid lg:grid-cols-2 gap-20 items-center">
+            <!-- Left: Image composition -->
+            <div class="reveal-left">
+                <div class="relative">
+                    <!-- Main image -->
+                    <div class="photo-frame rounded-3xl overflow-hidden animate-pulse-glow" style="animation: pulse-glow 4s ease-in-out infinite">
+                        <img src="https://picsum.photos/seed/sabrina-about-new/600/750.jpg" alt="Sabrina"
+                             class="w-full h-[550px] object-cover rounded-3xl">
+                    </div>
+
+                    <!-- Floating card 1 -->
+                    <div class="absolute -bottom-8 -right-8 glass-strong rounded-2xl p-5 animate-float shadow-2xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center animate-gradient">
+                                <i class="fas fa-pen-nib text-white text-lg"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold">Dizayner</div>
+                                <div class="text-xs text-slate-400">UI/UX & Grafik</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating card 2 -->
+                    <div class="absolute -top-6 -left-6 glass-strong rounded-2xl p-4 animate-float-2 shadow-2xl">
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl">🌸</span>
+                            <div>
+                                <div class="text-xs text-slate-400">Yoshi</div>
+                                <div class="text-lg font-bold gradient-text-warm">14</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating card 3 -->
+                    <div class="absolute top-1/3 -right-12 glass-strong rounded-xl p-3 animate-float-3 shadow-2xl hidden lg:block">
+                        <div class="text-center">
+                            <i class="fas fa-location-dot text-pink-400 text-lg mb-1"></i>
+                            <div class="text-[10px] text-slate-400">Xorazm</div>
+                            <div class="text-[10px] text-slate-500">Yangiariq</div>
+                        </div>
+                    </div>
+
+                    <!-- Decorative dots -->
+                    <div class="absolute -bottom-4 left-8 grid grid-cols-3 gap-2 opacity-30">
+                        <div class="w-2 h-2 rounded-full bg-purple-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-pink-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-purple-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-pink-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-indigo-400"></div>
+                        <div class="w-2 h-2 rounded-full bg-pink-400"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Content -->
+            <div class="reveal-right">
+                <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-purple-400 mb-6">
+                    <span class="w-8 h-px bg-gradient-to-r from-purple-500 to-transparent"></span>
+                    Men haqimda
+                </span>
+
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-8 leading-tight">
+                    <span class="gradient-text">Salom, men</span><br>
+                    <span class="gradient-text-magic">Sabrina!</span> 👋
+                </h2>
+
+                <p class="text-slate-400 text-lg leading-relaxed mb-6">
+                    Men 14 yoshli ijodkor qizman. Xorazm viloyatining go'zal Yangiariq tumanidanman.
+                    Dizayn va san'at mening hayotimning ajralmas qismi — har bir piksel, har bir chiziq 
+                    mening ichki dunyomni aks ettiradi.
+                </p>
+                <p class="text-slate-500 text-base leading-relaxed mb-10">
+                    Kelajakda professional dizayner bo'lishni orzilayman. Har kuni yangi narsalar o'rganaman 
+                    va o'z mahoratimni oshirishga harakat qilaman. ✨
+                </p>
+
+                <!-- Info cards grid -->
+                <div class="grid grid-cols-2 gap-4 mb-10 stagger-children">
+                    <div class="glass-strong rounded-2xl p-5 hover:scale-105 transition-transform cursor-default">
+                        <div class="text-xs text-slate-500 mb-2 flex items-center gap-1"><i class="fas fa-user text-purple-400"></i> Ism</div>
+                        <div class="text-base font-semibold">Sabrina</div>
+                    </div>
+                    <div class="glass-strong rounded-2xl p-5 hover:scale-105 transition-transform cursor-default">
+                        <div class="text-xs text-slate-500 mb-2 flex items-center gap-1"><i class="fas fa-cake-candles text-pink-400"></i> Yoshi</div>
+                        <div class="text-base font-semibold">14 yosh</div>
+                    </div>
+                    <div class="glass-strong rounded-2xl p-5 hover:scale-105 transition-transform cursor-default">
+                        <div class="text-xs text-slate-500 mb-2 flex items-center gap-1"><i class="fas fa-location-dot text-cyan-400"></i> Shahar</div>
+                        <div class="text-base font-semibold">Yangiariq</div>
+                    </div>
+                    <div class="glass-strong rounded-2xl p-5 hover:scale-105 transition-transform cursor-default">
+                        <div class="text-xs text-slate-500 mb-2 flex items-center gap-1"><i class="fas fa-palette text-amber-400"></i> Kasb</div>
+                        <div class="text-base font-semibold">Dizayner</div>
+                    </div>
+                </div>
+
+                <a href="#contact" class="btn-magic ripple-btn px-8 py-4 rounded-2xl text-white font-semibold text-sm inline-flex items-center gap-2">
+                    <i class="fas fa-paper-plane"></i>
+                    Bog'lanaylik!
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SKILLS SECTION ===== -->
+<section id="skills" class="relative py-32 px-6">
+    <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-pink-500/5 morph-blob blur-3xl" style="animation-delay:-4s"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center mb-20 reveal">
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-pink-400 mb-6">
+                <span class="w-8 h-px bg-gradient-to-r from-pink-500 to-transparent"></span>
+                Ko'nikmalar
+                <span class="w-8 h-px bg-gradient-to-l from-pink-500 to-transparent"></span>
+            </span>
+            <h2 class="text-4xl md:text-6xl font-bold tracking-tight gradient-text">Nimalarni qila olaman?</h2>
+            <p class="text-slate-400 mt-5 max-w-xl mx-auto text-lg">Har kuni o'sishda davom etaman 💪</p>
+        </div>
+
+        <!-- Skill Bars -->
+        <div class="max-w-3xl mx-auto mb-20 space-y-8 reveal">
+            <div>
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium flex items-center gap-2"><i class="fas fa-pen-fancy text-purple-400"></i> Grafik Dizayn</span>
+                    <span class="text-sm text-purple-400 font-semibold">85%</span>
+                </div>
+                <div class="h-3 rounded-full bg-white/5 overflow-hidden">
+                    <div class="skill-fill h-full rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 animate-gradient" data-width="85%"></div>
+                </div>
+            </div>
+            <div>
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium flex items-center gap-2"><i class="fas fa-mobile-screen text-pink-400"></i> UI/UX Dizayn</span>
+                    <span class="text-sm text-pink-400 font-semibold">75%</span>
+                </div>
+                <div class="h-3 rounded-full bg-white/5 overflow-hidden">
+                    <div class="skill-fill h-full rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 animate-gradient" data-width="75%"></div>
+                </div>
+            </div>
+            <div>
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium flex items-center gap-2"><i class="fas fa-paintbrush text-cyan-400"></i> Rasm chizish</span>
+                    <span class="text-sm text-cyan-400 font-semibold">90%</span>
+                </div>
+                <div class="h-3 rounded-full bg-white/5 overflow-hidden">
+                    <div class="skill-fill h-full rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-500 animate-gradient" data-width="90%"></div>
+                </div>
+            </div>
+            <div>
+                <div class="flex justify-between mb-2">
+                    <span class="text-sm font-medium flex items-center gap-2"><i class="fas fa-code text-indigo-400"></i> HTML/CSS</span>
+                    <span class="text-sm text-indigo-400 font-semibold">60%</span>
+                </div>
+                <div class="h-3 rounded-full bg-white/5 overflow-hidden">
+                    <div class="skill-fill h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 animate-gradient" data-width="60%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interest Cards -->
+        <div class="text-center mb-12 reveal">
+            <h3 class="text-2xl md:text-3xl font-bold gradient-text-magic">Qiziqishlarim</h3>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+            <!-- Card 1 -->
+            <div class="card-hover glass-strong rounded-3xl p-8 text-center group">
+                <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-purple-500/20 to-purple-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <i class="fas fa-palette text-purple-400 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Dizayn</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-5">Go'zallikni yaratish — bu mening hayot tarzim. UI/UX va grafik dizayn mening ixtisosligim.</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-purple-300 cursor-pointer">Figma</span>
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-purple-300 cursor-pointer">Canva</span>
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-purple-300 cursor-pointer">Photoshop</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-hover glass-strong rounded-3xl p-8 text-center group">
+                <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-pink-500/20 to-pink-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <i class="fas fa-camera text-pink-400 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Fotosurat</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-5">Lahzalarni ushlash va ularni abadiy saqlab qolish — fotosuratning sehri shunda.</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-pink-300 cursor-pointer">Portrait</span>
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-pink-300 cursor-pointer">Nature</span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-hover glass-strong rounded-3xl p-8 text-center group">
+                <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-cyan-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <i class="fas fa-paintbrush text-cyan-400 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Rasm chizish</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-5">Qalam va qog'oz — bu mening sehrli qurollarim. Har bir chiziq hissiyot ifodalaydi.</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-cyan-300 cursor-pointer">Digital Art</span>
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-cyan-300 cursor-pointer">Sketch</span>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card-hover glass-strong rounded-3xl p-8 text-center group">
+                <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <i class="fas fa-book-open text-amber-400 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Kitoblar</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-5">Har bir kitob — yangi dunyoga eshik. O'qish orqali dunyoqarashimni kengaytiraman.</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-amber-300 cursor-pointer">Novel</span>
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-amber-300 cursor-pointer">Design</span>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card-hover glass-strong rounded-3xl p-8 text-center group">
+                <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <i class="fas fa-music text-emerald-400 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Musiqa</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-5">Musiqa — ruhning oziq'i. Dizayn bilan birga musiqa ham ijodimning bir qismi.</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-emerald-300 cursor-pointer">Pop</span>
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-emerald-300 cursor-pointer">Lo-Fi</span>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card-hover glass-strong rounded-3xl p-8 text-center group">
+                <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-rose-500/20 to-rose-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                    <i class="fas fa-globe text-rose-400 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Sayohat</h3>
+                <p class="text-sm text-slate-400 leading-relaxed mb-5">Yangi joylar va madaniyatlar — bu ilhom manbaim. Dunyoni ko'rishni orzilayman.</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-rose-300 cursor-pointer">Explore</span>
+                    <span class="interest-tag text-[10px] px-3 py-1.5 rounded-full glass text-rose-300 cursor-pointer">Culture</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TIMELINE SECTION ===== -->
+<section class="relative py-32 px-6">
+    <div class="absolute top-1/2 left-0 w-[400px] h-[400px] bg-indigo-500/5 morph-blob blur-3xl" style="animation-delay:-2s"></div>
+
+    <div class="max-w-3xl mx-auto relative z-10">
+        <div class="text-center mb-20 reveal">
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-cyan-400 mb-6">
+                <span class="w-8 h-px bg-gradient-to-r from-cyan-500 to-transparent"></span>
+                Yo'l xaritasi
+                <span class="w-8 h-px bg-gradient-to-l from-cyan-500 to-transparent"></span>
+            </span>
+            <h2 class="text-4xl md:text-6xl font-bold tracking-tight gradient-text">Mening yo'lim</h2>
+        </div>
+
+        <div class="relative border-l-2 border-gradient ml-8" style="border-image: linear-gradient(to bottom, #a855f7, #ec4899, #06b6d4) 1;">
+            <div class="timeline-item relative mb-14 pl-12 reveal">
+                <div class="text-xs text-purple-400 font-bold tracking-wider mb-2">2024 — Hozirgi</div>
+                <h3 class="text-xl font-bold mb-2">Dizayn sohasida faol 🚀</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Turli dizayn loyihalar ustida ishlash, portfolioni shakllantirish va professional ko'nikmalarni oshirish.</p>
+            </div>
+            <div class="timeline-item relative mb-14 pl-12 reveal">
+                <div class="text-xs text-pink-400 font-bold tracking-wider mb-2">2023</div>
+                <h3 class="text-xl font-bold mb-2">UI/UX ni o'rganish boshlandi 💡</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Figma va boshqa dizayn vositalarini o'rganish. Birinchi mustaqil loyihalarini yaratish.</p>
+            </div>
+            <div class="timeline-item relative mb-14 pl-12 reveal">
+                <div class="text-xs text-indigo-400 font-bold tracking-wider mb-2">2022</div>
+                <h3 class="text-xl font-bold mb-2">Grafik dizayn kashfiyoti 🎨</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Canva va Photoshop bilan tanishuv. Birinchi poster va logotiplarni yaratish.</p>
+            </div>
+            <div class="timeline-item relative pl-12 reveal">
+                <div class="text-xs text-cyan-400 font-bold tracking-wider mb-2">2021</div>
+                <h3 class="text-xl font-bold mb-2">Ijodiy sayohat boshlandi ✨</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Rasm chizish va san'atga qiziqish uyg'onishi. Dizayner bo'lish orzusi tug'ilishi.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== GALLERY SECTION ===== -->
+<section id="gallery" class="relative py-32 px-6">
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-pink-500/5 morph-blob blur-3xl" style="animation-delay:-6s"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="text-center mb-20 reveal">
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-amber-400 mb-6">
+                <span class="w-8 h-px bg-gradient-to-r from-amber-500 to-transparent"></span>
+                Galereya
+                <span class="w-8 h-px bg-gradient-to-l from-amber-500 to-transparent"></span>
+            </span>
+            <h2 class="text-4xl md:text-6xl font-bold tracking-tight gradient-text-magic">Ijodiy dunyam</h2>
+            <p class="text-slate-400 mt-5 max-w-xl mx-auto text-lg">Dizayn, san'at va hayotdan kadrlar</p>
+        </div>
+
+        <!-- Gallery Filter -->
+        <div class="flex justify-center gap-3 mb-12 flex-wrap reveal">
+            <button onclick="filterGallery('all')" class="gallery-filter active px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="all">Barchasi</button>
+            <button onclick="filterGallery('design')" class="gallery-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="design">Dizayn</button>
+            <button onclick="filterGallery('art')" class="gallery-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="art">San'at</button>
+            <button onclick="filterGallery('photo')" class="gallery-filter px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="photo">Fotosurat</button>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="galleryGrid">
+            <div class="row-span-2 gallery-item reveal-scale" data-category="design">
+                <img src="https://picsum.photos/seed/sab-design1/500/900.jpg" alt="Dizayn" class="w-full h-full object-cover min-h-[300px]">
+                <div class="overlay"><div><div class="text-sm font-bold">Dizayn konsepsiya</div><div class="text-xs text-slate-300 mt-1">UI/UX ishlanma</div></div></div>
+            </div>
+            <div class="gallery-item reveal-scale" data-category="art">
+                <img src="https://picsum.photos/seed/sab-art1/500/500.jpg" alt="San'at" class="w-full h-52 object-cover">
+                <div class="overlay"><span class="text-sm font-bold">Rasm 🎨</span></div>
+            </div>
+            <div class="gallery-item reveal-scale" data-category="photo">
+                <img src="https://picsum.photos/seed/sab-photo1/500/500.jpg" alt="Foto" class="w-full h-52 object-cover">
+                <div class="overlay"><span class="text-sm font-bold">Tabiat 🌿</span></div>
+            </div>
+            <div class="row-span-2 gallery-item reveal-scale" data-category="design">
+                <img src="https://picsum.photos/seed/sab-design2/500/900.jpg" alt="Dizayn" class="w-full h-full object-cover min-h-[300px]">
+                <div class="overlay"><div><div class="text-sm font-bold">Logotip dizayn</div><div class="text-xs text-slate-300 mt-1">Brand identity</div></div></div>
+            </div>
+            <div class="gallery-item reveal-scale" data-category="art">
+                <img src="https://picsum.photos/seed/sab-art2/500/500.jpg" alt="San'at" class="w-full h-52 object-cover">
+                <div class="overlay"><span class="text-sm font-bold">Illyustratsiya ✏️</span></div>
+            </div>
+            <div class="gallery-item reveal-scale" data-category="photo">
+                <img src="https://picsum.photos/seed/sab-photo2/500/500.jpg" alt="Foto" class="w-full h-52 object-cover">
+                <div class="overlay"><span class="text-sm font-bold">Xorazm 🏛️</span></div>
+            </div>
+            <div class="col-span-2 gallery-item reveal-scale" data-category="design">
+                <img src="https://picsum.photos/seed/sab-design3/900/400.jpg" alt="Dizayn" class="w-full h-52 object-cover">
+                <div class="overlay"><div><div class="text-sm font-bold">Veb-dizayn loyiha</div><div class="text-xs text-slate-300 mt-1">Landing page</div></div></div>
+            </div>
+            <div class="gallery-item reveal-scale" data-category="art">
+                <img src="https://picsum.photos/seed/sab-art3/500/500.jpg" alt="San'at" class="w-full h-52 object-cover">
+                <div class="overlay"><span class="text-sm font-bold">Digital Art 🖌️</span></div>
+            </div>
+            <div class="gallery-item reveal-scale" data-category="photo">
+                <img src="https://picsum.photos/seed/sab-photo3/500/500.jpg" alt="Foto" class="w-full h-52 object-cover">
+                <div class="overlay"><span class="text-sm font-bold">Quyosh botishi 🌅</span></div>
+            </div>
+            <div class="col-span-2 gallery-item reveal-scale" data-category="photo">
+                <img src="https://picsum.photos/seed/sab-photo4/900/400.jpg" alt="Foto" class="w-full h-52 object-cover">
+                <div class="overlay"><div><div class="text-sm font-bold">Yangiariq go'dalligi</div><div class="text-xs text-slate-300 mt-1">Vatanim manzaralari</div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== QUOTES SECTION ===== -->
+<section class="relative py-32 px-6 overflow-hidden">
+    <div class="absolute inset-0 flex items-center justify-center opacity-5">
+        <i class="fas fa-quote-left text-[20rem] text-purple-400"></i>
+    </div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10 reveal-scale">
+        <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-purple-400 mb-8">
+            Sevimli so'zlar
+        </span>
+        <div class="relative min-h-[180px] flex items-center justify-center">
+            <blockquote class="text-2xl md:text-4xl lg:text-5xl font-light leading-snug tracking-tight gradient-text-magic transition-all duration-500" id="quoteText">
+                "O'zing bo'lish uchun jasur bo'l — bu dunyodagi eng go'zal narsa"
+            </blockquote>
+        </div>
+        <div class="mt-10 flex justify-center gap-4">
+            <button onclick="changeQuote(-1)" class="w-12 h-12 rounded-2xl glass-strong flex items-center justify-center text-slate-400 hover:text-purple-400 hover:scale-110 transition-all">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="flex items-center gap-2" id="quoteDots"></div>
+            <button onclick="changeQuote(1)" class="w-12 h-12 rounded-2xl glass-strong flex items-center justify-center text-slate-400 hover:text-purple-400 hover:scale-110 transition-all">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section id="contact" class="relative py-32 px-6">
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-purple-500/5 morph-blob blur-3xl" style="animation-delay:-3s"></div>
+
+    <div class="max-w-2xl mx-auto relative z-10">
+        <div class="text-center mb-16 reveal">
+            <span class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em] uppercase text-pink-400 mb-6">
+                <span class="w-8 h-px bg-gradient-to-r from-pink-500 to-transparent"></span>
+                Aloqa
+                <span class="w-8 h-px bg-gradient-to-l from-pink-500 to-transparent"></span>
+            </span>
+            <h2 class="text-4xl md:text-6xl font-bold tracking-tight gradient-text">Bog'lanaylik!</h2>
+            <p class="text-slate-400 mt-5 text-lg">Xabar yuborishdan cho'chimang 💜</p>
+        </div>
+
+        <div class="glass-strong rounded-3xl p-8 md:p-12 reveal-scale shadow-2xl shadow-purple-500/5">
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div class="group">
+                        <label class="text-xs text-slate-400 mb-2 block group-focus-within:text-purple-400 transition-colors">
+                            <i class="fas fa-user mr-1"></i> Ismingiz
+                        </label>
+                        <input type="text" placeholder="Ismingiz..." required
+                               class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/10 focus:bg-white/8 transition-all">
+                    </div>
+                    <div class="group">
+                        <label class="text-xs text-slate-400 mb-2 block group-focus-within:text-purple-400 transition-colors">
+                            <i class="fas fa-envelope mr-1"></i> Email
+                        </label>
+                        <input type="email" placeholder="email@misol.com" required
+                               class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/10 focus:bg-white/8 transition-all">
+                    </div>
+                </div>
+                <div class="mb-6 group">
+                    <label class="text-xs text-slate-400 mb-2 block group-focus-within:text-purple-400 transition-colors">
+                        <i class="fas fa-tag mr-1"></i> Mavzu
+                    </label>
+                    <input type="text" placeholder="Xabar mavzusi..."
+                           class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/10 focus:bg-white/8 transition-all">
+                </div>
+                <div class="mb-8 group">
+                    <label class="text-xs text-slate-400 mb-2 block group-focus-within:text-purple-400 transition-colors">
+                        <i class="fas fa-message mr-1"></i> Xabaringiz
+                    </label>
+                    <textarea rows="5" placeholder="Xabaringizni yozing..." required
+                              class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/10 focus:bg-white/8 transition-all resize-none"></textarea>
+                </div>
+                <button type="submit" class="btn-magic ripple-btn w-full py-4 rounded-2xl text-white font-bold text-sm flex items-center justify-center gap-2 text-base">
+                    <i class="fas fa-paper-plane"></i>
+                    Xabar yuborish ✨
+                </button>
+            </form>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex justify-center gap-4 mt-12 reveal">
+            <a href="#" class="w-14 h-14 rounded-2xl glass-strong flex items-center justify-center text-slate-400 hover:text-pink-400 hover:border-pink-500/30 hover:scale-110 hover:shadow-lg hover:shadow-pink-500/10 transition-all group" title="Instagram">
+                <i class="fab fa-instagram text-xl group-hover:animate-wiggle"></i>
+            </a>
+            <a href="#" class="w-14 h-14 rounded-2xl glass-strong flex items-center justify-center text-slate-400 hover:text-purple-400 hover:border-purple-500/30 hover:scale-110 hover:shadow-lg hover:shadow-purple-500/10 transition-all group" title="Telegram">
+                <i class="fab fa-telegram text-xl group-hover:animate-wiggle"></i>
+            </a>
+            <a href="#" class="w-14 h-14 rounded-2xl glass-strong flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 hover:scale-110 hover:shadow-lg hover:shadow-cyan-500/10 transition-all group" title="TikTok">
+                <i class="fab fa-tiktok text-xl group-hover:animate-wiggle"></i>
+            </a>
+            <a href="#" class="w-14 h-14 rounded-2xl glass-strong flex items-center justify-center text-slate-400 hover:text-red-400 hover:border-red-500/30 hover:scale-110 hover:shadow-lg hover:shadow-red-500/10 transition-all group" title="Pinterest">
+                <i class="fab fa-pinterest text-xl group-hover:animate-wiggle"></i>
+            </a>
+            <a href="#" class="w-14 h-14 rounded-2xl glass-strong flex items-center justify-center text-slate-400 hover:text-blue-400 hover:border-blue-500/30 hover:scale-110 hover:shadow-lg hover:shadow-blue-500/10 transition-all group" title="Behance">
+                <i class="fab fa-behance text-xl group-hover:animate-wiggle"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="border-t border-white/5 py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 via-pink-500 to-indigo-500 flex items-center justify-center text-white font-bold text-xs animate-gradient">S</div>
+                <div>
+                    <span class="text-sm font-semibold gradient-text-magic">Sabrina</span>
+                    <span class="text-xs text-slate-500 block">14 yoshli Dizayner • Yangiariq, Xorazm</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-xs text-slate-500">💖 bilan yaratildi</span>
+                <div class="flex items-center gap-1.5">
+                    <div class="music-bar h-3" style="animation: music-bounce 0.6s ease-in-out infinite alternate; animation-delay:0s"></div>
+                    <div class="music-bar h-5" style="animation: music-bounce 0.7s ease-in-out infinite alternate; animation-delay:0.15s"></div>
+                    <div class="music-bar h-2" style="animation: music-bounce 0.5s ease-in-out infinite alternate; animation-delay:0.3s"></div>
+                    <div class="music-bar h-4" style="animation: music-bounce 0.8s ease-in-out infinite alternate; animation-delay:0.1s"></div>
+                    <div class="music-bar h-3" style="animation: music-bounce 0.65s ease-in-out infinite alternate; animation-delay:0.25s"></div>
+                </div>
+            </div>
+            <div class="text-xs text-slate-500">© 2025 Sabrina. Barcha huquqlar himoyalangan.</div>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        class="fixed bottom-8 right-8 w-14 h-14 rounded-2xl glass-strong flex items-center justify-center text-purple-400 hover:text-white hover:scale-110 transition-all z-50 opacity-0 translate-y-4"
+        style="pointer-events:none">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+// ===== PARTICLES =====
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+    constructor() {
+        this.reset();
+    }
+    reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.4 + 0.1;
+        this.hue = Math.random() > 0.5 ? 270 : 330; // purple or pink
+    }
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+            this.reset();
+        }
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${this.hue}, 80%, 70%, ${this.opacity})`;
+        ctx.fill();
+    }
+}
+
+for (let i = 0; i < 80; i++) {
+    particles.push(new Particle());
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+
+    // Draw connections
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `rgba(168, 85, 247, ${0.06 * (1 - dist / 120)})`;
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+            }
+        }
+    }
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ===== CUSTOM CURSOR =====
+const cursorDot = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorDot.style.left = mouseX - 4 + 'px';
+    cursorDot.style.top = mouseY - 4 + 'px';
+});
+
+function animateCursor() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX - 20 + 'px';
+    cursorRing.style.top = ringY - 20 + 'px';
+    requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Scale cursor on interactive elements
+document.querySelectorAll('a, button, .card-hover, .gallery-item, .interest-tag, input, textarea').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        cursorRing.style.transform = 'scale(1.5)';
+        cursorRing.style.borderColor = 'rgba(236,72,153,0.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+        cursorRing.style.transform = 'scale(1)';
+        cursorRing.style.borderColor = 'rgba(168,85,247,0.4)';
+    });
+});
+
+// ===== MOBILE MENU =====
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+mobileMenuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('hidden');
+    mobileMenuBtn.innerHTML = menuOpen ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+    mobileMenuBtn.style.transform = menuOpen ? 'rotate(90deg)' : 'rotate(0)';
+});
+mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpen = false;
+        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        mobileMenuBtn.style.transform = 'rotate(0)';
+    });
+});
+
+// ===== SCROLL REVEAL =====
+const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children');
+const revealOnScroll = () => {
+    revealElements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 80) {
+            el.classList.add('active');
+        }
+    });
+};
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+// ===== SKILL BARS =====
+const skillFills = document.querySelectorAll('.skill-fill');
+const animateSkills = () => {
+    skillFills.forEach(bar => {
+        const rect = bar.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50 && !bar.classList.contains('animated')) {
+            bar.classList.add('animated');
+            bar.style.width = bar.dataset.width;
+        }
+    });
+};
+window.addEventListener('scroll', animateSkills);
+window.addEventListener('load', animateSkills);
+
+// ===== NAVBAR SCROLL EFFECT =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+    } else {
+        navbar.style.boxShadow = 'none';
+    }
+});
+
+// ===== ACTIVE NAV LINK =====
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active', 'text-pink-400');
+        link.classList.add('text-slate-400');
+        if (link.getAttribute('href') === '#' + current) {
+            link.classList.remove('text-slate-400');
+            link.classList.add('active', 'text-pink-400');
+        }
+    });
+});
+
+// ===== QUOTES =====
+const quotes = [
+    '"O\'zing bo\'lish uchun jasur bo\'l — bu dunyodagi eng go\'zal narsa"',
+    '"Har bir kun yangi imkoniyatdir, uni qadrlang"',
+    '"Orzularingizdan voz kechmang, ular sizning kelajagingizdir"',
+    '"Go\'zallik ko\'zda emas, yurakda"',
+    '"Ijod — bu ruhning erkinligi"',
+    '"Kichik qadamlar katta o\'zgarishlarga olib keladi"',
+    '"Hayotni sevganlar uchun dunyo go\'zal"',
+    '"Dizayn — bu hissiyotlarni ko\'rinishi"'
+];
+let currentQuote = 0;
+const quoteText = document.getElementById('quoteText');
+const quoteDots = document.getElementById('quoteDots');
+
+// Create dots
+quotes.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = `w-2 h-2 rounded-full transition-all duration-300 cursor-pointer ${i === 0 ? 'bg-purple-400 w-6' : 'bg-slate-600'}`;
+    dot.onclick = () => goToQuote(i);
+    quoteDots.appendChild(dot);
+});
+
+function updateDots() {
+    quoteDots.querySelectorAll('div').forEach((dot, i) => {
+        if (i === currentQuote) {
+            dot.className = 'w-6 h-2 rounded-full bg-purple-400 transition-all duration-300 cursor-pointer';
+        } else {
+            dot.className = 'w-2 h-2 rounded-full bg-slate-600 transition-all duration-300 cursor-pointer';
+        }
+    });
+}
+
+function changeQuote(direction) {
+    currentQuote = (currentQuote + direction + quotes.length) % quotes.length;
+    quoteText.style.opacity = '0';
+    quoteText.style.transform = 'translateY(30px) scale(0.95)';
+    setTimeout(() => {
+        quoteText.textContent = quotes[currentQuote];
+        quoteText.style.opacity = '1';
+        quoteText.style.transform = 'translateY(0) scale(1)';
+    }, 400);
+    updateDots();
+}
+
+function goToQuote(index) {
+    currentQuote = index;
+    quoteText.style.opacity = '0';
+    quoteText.style.transform = 'translateY(30px) scale(0.95)';
+    setTimeout(() => {
+        quoteText.textContent = quotes[currentQuote];
+        quoteText.style.opacity = '1';
+        quoteText.style.transform = 'translateY(0) scale(1)';
+    }, 400);
+    updateDots();
+}
+
+setInterval(() => changeQuote(1), 5000);
+
+// ===== GALLERY FILTER =====
+function filterGallery(category) {
+    const items = document.querySelectorAll('#galleryGrid > div');
+    items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+            item.style.opacity = '1';
+            item.style.transform = 'scale(1)';
+            item.style.display = '';
+        } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.8)';
+            setTimeout(() => { item.style.display = 'none'; }, 300);
+        }
+    });
+
+    document.querySelectorAll('.gallery-filter').forEach(btn => {
+        if (btn.dataset.filter === category) {
+            btn.classList.add('active');
+            btn.style.background = 'linear-gradient(135deg, #a855f7, #ec4899)';
+            btn.style.color = 'white';
+        } else {
+            btn.classList.remove('active');
+            btn.style.background = 'rgba(255,255,255,0.05)';
+            btn.style.color = '#94a3b8';
+        }
+    });
+}
+// Initialize filter buttons style
+document.querySelectorAll('.gallery-filter').forEach(btn => {
+    if (btn.classList.contains('active')) {
+        btn.style.background = 'linear-gradient(135deg, #a855f7, #ec4899)';
+        btn.style.color = 'white';
+    } else {
+        btn.style.background = 'rgba(255,255,255,0.05)';
+        btn.style.color = '#94a3b8';
+    }
+});
+
+// ===== CONTACT FORM =====
+function handleSubmit(e) {
+    e.preventDefault();
+    showToast('✨ Xabaringiz muvaffaqiyatli yuborildi! Tez orada javob beraman 💜');
+    e.target.reset();
+}
+
+// ===== TOAST =====
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+// ===== BACK TO TOP =====
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+        backToTop.style.opacity = '1';
+        backToTop.style.transform = 'translateY(0)';
+        backToTop.style.pointerEvents = 'auto';
+    } else {
+        backToTop.style.opacity = '0';
+        backToTop.style.transform = 'translateY(16px)';
+        backToTop.style.pointerEvents = 'none';
+    }
+});
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+
+// ===== RIPPLE EFFECT =====
+document.querySelectorAll('.ripple-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple-effect');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+        ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+    });
+});
+
+// ===== MUSIC BARS ANIMATION =====
+const style = document.createElement('style');
+style.textContent = `@keyframes music-bounce { from { height: 4px; } to { height: 20px; } }`;
+document.head.appendChild(style);
+
+// ===== PARALLAX ON SCROLL =====
+window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    document.querySelectorAll('.shape').forEach((el, i) => {
+        const speed = (i % 3 + 1) * 0.03;
+        el.style.transform = `translateY(${scrolled * speed}px)`;
+    });
+});
+</script>
+
+</body>
+</html>
